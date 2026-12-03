@@ -33,6 +33,29 @@ body {
     0 0 110px rgba(30, 64, 255, 0.55);
 }
 
+/* Italic script line above the headline ("Your Music") */
+.glow-script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(59, 130, 246, 0.9), 0 0 36px rgba(30, 64, 255, 0.7);
+}
+
+/* Wide-tracked caps under the headline ("SPOTIFY FILE") */
+.glow-wide {
+  font-family: var(--font-wide);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #fff;
+  text-shadow:
+    -1px 0 rgba(255, 42, 26, 0.5),
+    1px 0 rgba(26, 92, 255, 0.6),
+    0 0 14px rgba(59, 130, 246, 0.95),
+    0 0 40px rgba(30, 64, 255, 0.7);
+}
+
 .wide-caps {
   font-family: var(--font-wide);
   font-weight: 800;
@@ -97,6 +120,7 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  z-index: -1;
   background:
     radial-gradient(60% 45% at 50% 38%, rgba(30, 64, 255, 0.45), transparent 70%),
     radial-gradient(40% 30% at 70% 60%, rgba(255, 74, 46, 0.12), transparent 70%),
@@ -183,4 +207,10 @@ input[type="range"].scrub::-moz-range-thumb {
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 12px #3b82f6;
+}
+
+@media (min-width: 640px) {
+  .glow-wide {
+    letter-spacing: 0.32em;
+  }
 }

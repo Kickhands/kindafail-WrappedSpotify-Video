@@ -3,7 +3,7 @@ import { sans, serif, wide } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wrapped Reel — your year as a glitch poster video",
+  title: "Your Music Wrapped — Spotify File",
   description: "Turn your Spotify listening into a 25-second vertical video, rendered entirely in your browser.",
 };
 

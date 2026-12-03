@@ -207,11 +207,16 @@ export default function App({ fonts, spotifyEnabled }: { fonts: Fonts; spotifyEn
           </svg>
         </div>
 
-        <p className="wide-caps mb-6 text-[0.65rem] text-ice sm:text-xs">Wrapped Reel</p>
-        <h1 className="glow-title text-[5.2rem] leading-[0.85] [transform:scaleX(0.86)] sm:text-[8rem]">
-          YOUR
-          <br />
-          2026
+        <p className="wide-caps mb-8 text-[0.65rem] text-ice sm:text-xs">Wrapped Reel</p>
+        <h1 className="flex flex-col items-center">
+          <span className="glow-script text-3xl sm:text-5xl">Your Music</span>
+          <span className="glow-title -mt-1 text-[4.3rem] leading-[0.9] tracking-tight [transform:scaleX(0.88)] sm:text-[9.5rem]">
+            Wrapped
+          </span>
+          <span className="mt-3 flex w-full max-w-[34rem] items-baseline justify-between gap-3 px-1 sm:mt-4">
+            <span className="glow-wide whitespace-nowrap text-sm sm:text-[1.7rem]">Spotify File</span>
+            <span className="whitespace-nowrap font-wide text-[0.7rem] font-extrabold tracking-[0.15em] text-white sm:text-lg sm:tracking-[0.25em]">31.12.26</span>
+          </span>
         </h1>
         <p className="mt-8 max-w-md text-balance text-sm text-ice/85 sm:text-base">
           Turn your listening into a 25-second vertical poster video — glitch glass, cobalt glow, rendered entirely in your

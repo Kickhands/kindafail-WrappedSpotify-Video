@@ -34,8 +34,9 @@ export function makeCanvas(w: number, h: number): HTMLCanvasElement {
 export async function preloadFonts(f: Fonts) {
   if (typeof document === "undefined" || !document.fonts) return;
   await Promise.all([
-    document.fonts.load(`700 100px ${f.serif}`, "YOUR 2026"),
-    document.fonts.load(`900 100px ${f.serif}`, "YOUR 2026"),
+    document.fonts.load(`700 100px ${f.serif}`, "Wrapped"),
+    document.fonts.load(`900 100px ${f.serif}`, "Wrapped"),
+    document.fonts.load(`italic 700 100px ${f.serif}`, "Your Music"),
     document.fonts.load(`800 100px ${f.wide}`, "ABC"),
     document.fonts.load(`400 100px ${f.sans}`, "ABC"),
     document.fonts.load(`700 100px ${f.sans}`, "ABC"),

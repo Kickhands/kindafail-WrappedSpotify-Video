@@ -28,6 +28,7 @@ export type TextOpts = {
   scaleX?: number; // <1 = condensed
   align?: "center" | "left" | "right";
   aberration?: number; // px of red/blue split
+  italic?: boolean;
   alpha?: number;
 };
 
@@ -35,7 +36,7 @@ const supportsLetterSpacing =
   typeof CanvasRenderingContext2D !== "undefined" && "letterSpacing" in CanvasRenderingContext2D.prototype;
 
 function setFont(ctx: Ctx, o: TextOpts) {
-  ctx.font = `${o.weight ?? 700} ${Math.round(o.size)}px ${o.family}`;
+  ctx.font = `${o.italic ? "italic " : ""}${o.weight ?? 700} ${Math.round(o.size)}px ${o.family}`;
 }
 
 /** Width of text at the given options (before scaleX). */

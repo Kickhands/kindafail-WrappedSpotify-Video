@@ -1,4 +1,4 @@
-# Wrapped Reel
+# Wrapped Reel — Your Music Wrapped (Spotify File)
 
 Turn your Spotify listening into a **25-second vertical video** (1080×1920, 30 fps), styled like a glitchy concert poster: near-black with cobalt glow, a vertical "shower glass" strip distortion, thermal-red accents.
 
@@ -67,7 +67,7 @@ Spotify → Account → **Privacy settings** → *Download your data* → tick *
 
 | Time | Scene |
 |---|---|
-| 0–3 s | "YOUR 2026": huge glowing serif, neon flicker-in |
+| 0–3 s | "Your Music / Wrapped / SPOTIFY FILE" poster title (italic script, huge glowing serif, wide caps + date), neon flicker-in |
 | 3–7 s | Minutes counting up fast, "MINUTES LISTENED" |
 | 7–12 s | #1 artist image through the glitch-strip effect, name in wide-tracked caps |
 | 12–18 s | Top 5 songs drop in one by one with covers |

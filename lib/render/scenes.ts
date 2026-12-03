@@ -196,24 +196,46 @@ const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 /* ------------------------------------------------------------------ */
 
 function intro({ ctx, A, d, lt, vis }: SceneCtx) {
-  // ghost of the #1 artist behind the title, heavy glass distortion
-  drawStrips(ctx, A.artist, 90, 520, 900, 900, lt + 100, { intensity: 1, alpha: 0.2 * vis, seed: 0.31, amp: 70 });
+  // Poster layout: title block in the top third, glass-stripped image in the middle, bold footer copy.
+  // #1 artist behind the title, dripping through the shower-glass strips
+  drawStrips(ctx, A.artist, 90, 600, 900, 900, lt + 100, {
+    intensity: 0.9, alpha: 0.6 * vis, seed: 0.31, amp: 60, reveal: range(lt, 0.2, 1.8), drip: 1.4,
+  });
 
   const fl = flicker(lt, 1.1, 3);
-  const scale = 1.08 - 0.08 * easeOutCubic(range(lt, 0, 1.6));
+  const scale = 1.06 - 0.06 * easeOutCubic(range(lt, 0, 1.6));
   ctx.save();
-  ctx.translate(W / 2, 980);
+  ctx.translate(W / 2, 480);
   ctx.scale(scale, scale);
-  ctx.translate(-W / 2, -980);
-  title(ctx, A, "YOUR", 820, 230, 900, { alpha: vis * fl, glowStrength: 1.4 });
-  title(ctx, A, String(d.year), 1190, 430, 940, { alpha: vis * flicker(lt - 0.15, 1.25, 9), glowStrength: 1.6, aberration: 5 });
+  ctx.translate(-W / 2, -480);
+  drawText(ctx, "Your Music", W / 2, 330, {
+    family: A.fonts.serif, weight: 700, italic: true, size: 92, glowStrength: 1, alpha: vis * flicker(lt + 0.2, 0.9, 5),
+  });
+  title(ctx, A, "Wrapped", 570, 300, 960, { alpha: vis * fl, glowStrength: 1.6, aberration: 5, scaleX: 0.88 });
+  const line = smoothstep(0.6, 1.3, lt) * vis;
+  const so: TextOpts = { family: A.fonts.wide, weight: 800, size: 58, align: "left", tracking: 0.3, glowStrength: 1.2, aberration: 2 };
+  so.size = fitSize(ctx, "SPOTIFY FILE", so, 560);
+  drawText(ctx, "SPOTIFY FILE", 96, 690, { ...so, alpha: line });
+  drawText(ctx, d.dateStamp, W - 96, 690, {
+    family: A.fonts.wide, weight: 800, size: 34, align: "right", tracking: 0.14, alpha: line, glowStrength: 0.7,
+  });
   ctx.restore();
 
-  const sub = smoothstep(1.2, 2.0, lt) * vis;
-  wide(ctx, A, "A YEAR IN SOUND", W / 2, 1390, 34, { alpha: sub });
+  // footer copy, poster style
+  const sub = smoothstep(1.3, 2.0, lt) * vis;
+  const fo: TextOpts = { family: A.fonts.sans, weight: 800, size: 64, align: "right", glowStrength: 0.4 };
+  drawText(ctx, "Press play,", 540, 1600, { ...fo, alpha: sub });
+  drawText(ctx, "no skips", 540, 1672, { ...fo, alpha: sub });
+  drawText(ctx, "!", 556, 1672, {
+    family: A.fonts.serif, weight: 900, italic: true, size: 150, align: "left", color: COLORS.heat, glow: COLORS.heat, glowStrength: 0.8, alpha: sub,
+  });
+  const info: TextOpts = { family: A.fonts.sans, weight: 700, size: 28, align: "left", glow: null };
+  drawText(ctx, "Your top artists, songs", 640, 1590, { ...info, alpha: sub });
+  drawText(ctx, "and minutes — straight", 640, 1628, { ...info, alpha: sub });
+  drawText(ctx, "from your Spotify file", 640, 1666, { ...info, alpha: sub });
   if (d.displayName) {
-    drawText(ctx, `FOR ${d.displayName.toUpperCase()}`, W / 2, 1460, {
-      family: A.fonts.sans, weight: 700, size: 30, alpha: sub * 0.8, tracking: 0.15, glow: null, color: COLORS.ice,
+    drawText(ctx, `FOR ${d.displayName.toUpperCase()}`, W / 2, 1760, {
+      family: A.fonts.sans, weight: 700, size: 26, alpha: sub * 0.8, tracking: 0.2, glow: null, color: COLORS.ice,
     });
   }
 }
@@ -385,9 +407,12 @@ function summary({ ctx, A, d, lt, vis }: SceneCtx) {
   ctx.strokeRect(60, 60, W - 120, H - 120);
   ctx.restore();
 
-  title(ctx, A, `YOUR ${d.year}`, 330, 170, 880, { alpha: st(0) });
+  drawStrips(ctx, A.artist, 240, 440, 600, 600, lt + 50, { intensity: 0.3, alpha: st(1), seed: 0.12, amp: 30, reveal: range(lt, 0.1, 1.1) });
 
-  drawStrips(ctx, A.artist, 240, 420, 600, 600, lt + 50, { intensity: 0.3, alpha: st(1), seed: 0.12, amp: 30, reveal: range(lt, 0.1, 1.1) });
+  drawText(ctx, "Your Music", W / 2, 245, {
+    family: A.fonts.serif, weight: 700, italic: true, size: 56, glowStrength: 0.9, alpha: st(0),
+  });
+  title(ctx, A, "Wrapped", 410, 180, 820, { alpha: st(0), scaleX: 0.88 });
 
   const rows: [string, string, string?][] = [
     ["TOP ARTIST", d.topArtists[0]?.name ?? "—"],
